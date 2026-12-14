@@ -1,7 +1,6 @@
-// Données officielles extraites de la présentation de rentrée 4ème année JUNIA - ISEN (2026-2027)
+// Données officielles extraites du Guide de Formation JUNIA - ISEN Cycle Master 2025-2026 (2e année / M1)
 
 const EVALUATION_LABELS = {
-  note: "Note du module",
   ei: "Épreuve Interm.",
   ef: "Épreuve Finale",
   cc1: "CC1",
@@ -12,171 +11,1028 @@ const EVALUATION_LABELS = {
   proj: "Projet"
 };
 
-const OUVERTURE_S7_CHOICES = [
-  { id: "ouv_s7_blockchain", name: "Blockchains & Applications", hours: 28 },
-  { id: "ouv_s7_quantum", name: "Quantum Communication", hours: 28 },
-  { id: "ouv_s7_r", name: "Analyse des données avec R", hours: 28 },
-  { id: "ouv_s7_bio", name: "Miniaturisation des techniques biologiques", hours: 28 },
-  { id: "ouv_s7_iaff", name: "Outils de l'ingénierie d'affaires : Technique de Vente / Intelligence économique", hours: 28 },
-  { id: "ouv_s7_mgr", name: "Apprentis managers", hours: 18 }
-];
-
-const OUVERTURE_S8_CHOICES = [
-  { id: "ouv_s8_python", name: "Python Scripting (Non-Data)", hours: 28, excludeDomain: "data_ia" },
-  { id: "ouv_s8_web", name: "Technologies Web (Non-SI)", hours: 28, excludeDomain: "si" },
-  { id: "ouv_s8_indus", name: "Industrialisation des Systèmes Électroniques", hours: 28 },
-  { id: "ouv_s8_puissance", name: "Électronique de puissance", hours: 28 },
-  { id: "ouv_s8_3d", name: "3D Programming", hours: 28 },
-  { id: "ouv_s8_bioinfo", name: "Bioinformatique", hours: 28 },
-  { id: "ouv_s8_culture_mgr", name: "Culture Managériale", hours: 26 },
-  { id: "ouv_s8_lowtech", name: "Conception Durable et Low-Tech", hours: 28 },
-  { id: "ouv_s8_btob", name: "BtoB Marketing", hours: 28 },
-  { id: "ouv_s8_finance", name: "Cas de finance", hours: 25 }
-];
-
 const COMMON_S7 = [
   {
-    id: "ue6_s7",
+    id: "ue6",
     code: "UE 6",
-    name: "Projet Recherche et Développement S7",
+    name: "Projet Recherche et Développement",
     ects: 6,
-    hours: 175,
+    hours: 120,
     modules: [
-      { id: "prd_s7", name: "Projet Recherche et Développement S7", hours: 175, weight: 1, evals: { note: 100 } }
+      {
+        id: "prd_s7",
+        name: "Projet Recherche et Développement S7",
+        hours: 120,
+        weight: 1,
+        evals: { rap: 100 }
+      }
     ]
   },
   {
-    id: "ue7_s7",
+    id: "ue7",
     code: "UE 7",
-    name: "Organisation et Management des Entreprises S7",
+    name: "Organisation et Management des Entreprises",
     ects: 5,
-    hours: 47,
+    hours: 51.5,
     modules: [
-      { id: "compta_s7", name: "Comptabilité analytique et contrôle de gestion", hours: 16, weight: 0.3, evals: { note: 100 } },
-      { id: "mgt_innov_s7", name: "Management de l'innovation", hours: 17, weight: 0.3, evals: { note: 100 } },
-      { id: "enjeux_humains_s7", name: "Enjeux humains du management", hours: 9, weight: 0.2, evals: { note: 100 } },
-      { id: "ppp_s7", name: "Projet professionnel et Personnel S7", hours: 5, weight: 0.2, evals: { note: 100 } }
+      {
+        id: "compta",
+        name: "Comptabilité Analytique et Contrôle de Gestion",
+        hours: 16,
+        weight: 0.3,
+        evals: { ef: 100 }
+      },
+      {
+        id: "mgt_innov",
+        name: "Management de l'innovation",
+        hours: 19.5,
+        weight: 0.3,
+        evals: { ef: 65, tp1: 35 }
+      },
+      {
+        id: "enjeux_humains",
+        name: "Enjeux humains du management",
+        hours: 13,
+        weight: 0.2,
+        evals: { sout: 100 }
+      },
+      {
+        id: "ppp_s7",
+        name: "Projet Professionnel et Personnel",
+        hours: 9,
+        weight: 0.2,
+        evals: { rap: 100 }
+      }
     ]
   },
   {
-    id: "ue8_s7",
+    id: "ue8",
     code: "UE 8",
-    name: "Humanités et langues S7",
-    ects: 2,
-    hours: 32,
-    modules: [
-      { id: "geopolitique_s7", name: "Géopolitique du monde actuel", hours: 16, weight: 0.5, evals: { note: 100 } },
-      { id: "anglais_s7", name: "Anglais", hours: 16, weight: 0.5, evals: { note: 100 } }
-    ]
-  },
-  {
-    id: "ue9_s7",
-    code: "UE 9",
     name: "VES (Valorisation de l'Engagement Sociétal)",
     ects: 2,
     hours: 50,
     modules: [
-      { id: "ves_s7", name: "Valorisation de l'engagement sociétal", hours: 50, weight: 1, evals: { note: 100 } }
+      {
+        id: "ves",
+        name: "Valorisation de l'Engagement Sociétal",
+        hours: 50,
+        weight: 1,
+        evals: { proj: 100 }
+      }
+    ]
+  },
+  {
+    id: "ue9",
+    code: "UE 9",
+    name: "Humanités et langue",
+    ects: 2,
+    hours: 32,
+    modules: [
+      {
+        id: "geopolitique",
+        name: "Géopolitique du monde actuel",
+        hours: 16,
+        weight: 0.5,
+        evals: { cc1: 100 }
+      },
+      {
+        id: "anglais_s7",
+        name: "Anglais",
+        hours: 16,
+        weight: 0.5,
+        evals: { cc1: 100 }
+      },
+      {
+        id: "option_s7",
+        name: "Option (Music & Tech, Théâtre, Sport, LV2…)",
+        hours: 0,
+        weight: 0.15,
+        isOptional: true,
+        evals: { cc1: 100 }
+      }
     ]
   }
 ];
 
 const COMMON_S8 = [
   {
-    id: "ue10_s8",
-    code: "UE 10",
-    name: "Projet Recherche et Développement S8",
+    id: "ue15",
+    code: "UE 15",
+    name: "Projet Recherche et Développement",
     ects: 5,
-    hours: 210,
+    hours: 160,
     modules: [
-      { id: "prd_s8", name: "Projet Recherche et Développement S8", hours: 210, weight: 1, evals: { note: 100 } }
+      {
+        id: "prd_s8",
+        name: "Projet Recherche et Développement S8",
+        hours: 160,
+        weight: 1,
+        evals: { sout: 30, proj: 70 }
+      }
     ]
   },
   {
-    id: "ue11_s8",
-    code: "UE 11",
-    name: "Organisation et Management des Entreprises S8",
+    id: "ue16",
+    code: "UE 16",
+    name: "Organisation et Management des Entreprises",
     ects: 2,
-    hours: 17,
+    hours: 27,
     modules: [
-      { id: "gestion_projet_s8", name: "Gestion de projet", hours: 12, weight: 0.7, evals: { note: 100 } },
-      { id: "ppp_s8", name: "Projet professionnel et Personnel S8", hours: 5, weight: 0.3, evals: { note: 100 } }
+      {
+        id: "gestion_projet",
+        name: "Gestion de projet",
+        hours: 12,
+        weight: 0.4,
+        evals: { ef: 50, rap: 50 }
+      },
+      {
+        id: "sst",
+        name: "Sécurité et Santé au Travail",
+        hours: 10,
+        weight: 0.4,
+        evals: { cc1: 100 }
+      },
+      {
+        id: "ppp_s8",
+        name: "Projet Professionnel et Personnel",
+        hours: 5,
+        weight: 0.2,
+        evals: { sout: 100 }
+      }
     ]
   },
   {
-    id: "ue12_s8",
-    code: "UE 12",
-    name: "Humanités et langues S8",
+    id: "ue17",
+    code: "UE 17",
+    name: "Humanités et langue",
     ects: 2,
     hours: 32,
     modules: [
-      { id: "ethique_mgt_s8", name: "Éthique managériale", hours: 16, weight: 0.5, evals: { note: 100 } },
-      { id: "anglais_s8", name: "Anglais", hours: 16, weight: 0.5, evals: { note: 100 } }
+      {
+        id: "ethique_mgt",
+        name: "Éthique managériale",
+        hours: 16,
+        weight: 0.5,
+        evals: { cc1: 100 }
+      },
+      {
+        id: "anglais_s8",
+        name: "Anglais",
+        hours: 16,
+        weight: 0.5,
+        evals: { cc1: 100 }
+      },
+      {
+        id: "option_s8",
+        name: "Option (Music & Tech, Théâtre, Sport, LV2…)",
+        hours: 0,
+        weight: 0.15,
+        isOptional: true,
+        evals: { cc1: 100 }
+      }
     ]
   },
   {
-    id: "ue13_s8",
-    code: "UE 13",
+    id: "ue18",
+    code: "UE 18",
     name: "Stage de professionnalisation",
     ects: 6,
-    hours: 0,
+    hours: 6,
     isPassFail: true,
-    noteText: "Validation par compétences (12 à 16 semaines, sans note chiffrée).",
+    noteText: "Validation par compétences (sans attribution de grade) — 12 semaines min.",
     modules: [
-      { id: "stage_m1", name: "Stage de professionnalisation", hours: 0, weight: 1, isPassFail: true, evals: {} }
+      {
+        id: "stage_m1",
+        name: "Stage de professionnalisation",
+        hours: 6,
+        weight: 1,
+        isPassFail: true,
+        evals: {}
+      }
     ]
   }
 ];
 
+const MANAGER_UE5 = {
+  id: "ue5_manager",
+  code: "UE 5",
+  name: "Module de profil Manager",
+  ects: 3,
+  hours: 22,
+  modules: [
+    {
+      id: "apprenti_manager",
+      name: "Apprenti Manager",
+      hours: 22,
+      weight: 1,
+      evals: { cc1: 100 }
+    }
+  ]
+};
+
+const MANAGER_UE14 = {
+  id: "ue14_manager",
+  code: "UE 14",
+  name: "Module de profil Manager",
+  ects: 3,
+  hours: 28,
+  modules: [
+    {
+      id: "culture_manageriale",
+      name: "Culture Managériale",
+      hours: 28,
+      weight: 1,
+      evals: { cc1: 100 }
+    }
+  ]
+};
+
+const IA_AFFAIRES_UE5 = {
+  id: "ue5_iaff",
+  code: "UE 5",
+  name: "Module de base Ingénieur d'affaires",
+  ects: 3,
+  hours: 32,
+  modules: [
+    {
+      id: "outils_iaff",
+      name: "Outils de l'ingénierie d'affaires : Technique de Vente / Intelligence économique",
+      hours: 32,
+      weight: 1,
+      evals: { cc1: 50, cc2: 50 }
+    }
+  ]
+};
+
+const IA_AFFAIRES_UE14 = {
+  id: "ue14_iaff",
+  code: "UE 14",
+  name: "Module de base Ingénieur d'affaires",
+  ects: 3,
+  hours: 28,
+  modules: [
+    {
+      id: "btob_marketing",
+      name: "BtoB Marketing",
+      hours: 28,
+      weight: 1,
+      evals: { ef: 50, proj: 50 }
+    }
+  ]
+};
+
 const DOMAINS = {
-  data_ia: {
-    id: "data_ia",
-    name: "Data-IA",
-    s7: [
-      { id: "da_s7_ue1", code: "UE 1", name: "Introduction to AI", ects: 3, hours: 28, modules: [{ id: "da_intro_ai", name: "Introduction to AI", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "da_s7_ue2", code: "UE 2", name: "Advanced Statistical Analysis", ects: 3, hours: 28, modules: [{ id: "da_adv_stat", name: "Advanced Statistical Analysis", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "da_s7_ue3", code: "UE 3", name: "Databases", ects: 3, hours: 24, modules: [{ id: "da_databases", name: "Databases", hours: 24, weight: 1, evals: { note: 100 } }] },
-      { id: "da_s7_ue4", code: "UE 4", name: "Python Scripting", ects: 3, hours: 28, modules: [{ id: "da_python", name: "Python Scripting", hours: 28, weight: 1, evals: { note: 100 } }] }
-    ],
-    s8: [
-      { id: "da_s8_ue1", code: "UE 1", name: "Machine Learning", ects: 3, hours: 28, modules: [{ id: "da_ml", name: "Machine Learning", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "da_s8_ue2", code: "UE 2", name: "Operations Research", ects: 3, hours: 28, modules: [{ id: "da_or", name: "Operations Research", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "da_s8_ue3", code: "UE 3", name: "Cloud Computing", ects: 3, hours: 28, modules: [{ id: "da_cloud", name: "Cloud Computing", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "da_s8_ue4", code: "UE 4", name: "Business Intelligence", ects: 3, hours: 28, modules: [{ id: "da_bi", name: "Business Intelligence", hours: 28, weight: 1, evals: { note: 100 } }] }
-    ]
+  big_data: {
+    id: "big_data",
+    name: "Big Data",
+    hasProfileChoice: true,
+    isSecondaryEligible: true,
+    s7: {
+      base: [
+        {
+          id: "bd_ue1",
+          code: "UE 1",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "analyse_r", name: "Analyse des données avec R", hours: 28, weight: 1, evals: { ef: 50, cc1: 50 } }]
+        },
+        {
+          id: "bd_ue2",
+          code: "UE 2",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "ia_base", name: "Intelligence artificielle", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "bd_ue3",
+          code: "UE 3",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "bdd_nosql", name: "Base de données non relationnelles", hours: 28, weight: 1, evals: { cc1: 40, proj: 60 } }]
+        },
+        {
+          id: "bd_ue4",
+          code: "UE 4",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "bdd_rel", name: "Conception et implémentation des bases de données relationnelles", hours: 28, weight: 1, evals: { ef: 100 } }]
+        }
+      ],
+      expert: {
+        id: "bd_ue5_exp",
+        code: "UE 5",
+        name: "Module de profil Expert",
+        ects: 3,
+        hours: 28,
+        modules: [{ id: "python_scripting", name: "Python scripting", hours: 28, weight: 1, evals: { ef: 100 } }]
+      },
+      manager: MANAGER_UE5
+    },
+    s8: {
+      base: [
+        {
+          id: "bd_ue10",
+          code: "UE 10",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "ml_avance", name: "Apprentissage automatique avancé", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "bd_ue11",
+          code: "UE 11",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "stat_avancee", name: "Analyse statistique avancée", hours: 28, weight: 1, evals: { cc1: 50, cc2: 50 } }]
+        },
+        {
+          id: "bd_ue12",
+          code: "UE 12",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "infra_deploiement", name: "Infrastructures de déploiement d'applications", hours: 28, weight: 1, evals: { ei: 30, proj: 70 } }]
+        },
+        {
+          id: "bd_ue13",
+          code: "UE 13",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "rech_op", name: "Recherche opérationnelle", hours: 28, weight: 1, evals: { ef: 100 } }]
+        }
+      ],
+      expertChoices: [
+        {
+          id: "bd_ue14_blockchain",
+          code: "UE 14",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "blockchain", name: "Blockchain et applications", hours: 28, weight: 1, evals: { ef: 20, cc1: 60, proj: 20 } }]
+        },
+        {
+          id: "bd_ue14_bioinfo",
+          code: "UE 14",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "bioinfo", name: "Bioinformatique", hours: 28, weight: 1, evals: { ef: 60, tp1: 40 } }]
+        }
+      ],
+      manager: MANAGER_UE14
+    }
+  },
+
+  cybersecurite: {
+    id: "cybersecurite",
+    name: "Cybersécurité",
+    hasProfileChoice: true,
+    isSecondaryEligible: true,
+    s7: {
+      base: [
+        {
+          id: "cyb_ue1",
+          code: "UE 1",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "crypto", name: "Cryptographie", hours: 28, weight: 1, evals: { ef: 40, tp1: 60 } }]
+        },
+        {
+          id: "cyb_ue2",
+          code: "UE 2",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "reseaux", name: "Étude et mise en œuvre des réseaux", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "cyb_ue3",
+          code: "UE 3",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "tech_web", name: "Technologies Web", hours: 28, weight: 1, evals: { proj: 100 } }]
+        },
+        {
+          id: "cyb_ue4",
+          code: "UE 4",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "python_scripting", name: "Python scripting", hours: 28, weight: 1, evals: { ef: 100 } }]
+        }
+      ],
+      expertChoices: [
+        {
+          id: "cyb_ue5_ro",
+          code: "UE 5",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "rech_op", name: "Recherche opérationnelle", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "cyb_ue5_quantique",
+          code: "UE 5",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "comm_quantique", name: "Communication quantique", hours: 28, weight: 1, evals: { ef: 100 } }]
+        }
+      ],
+      manager: MANAGER_UE5
+    },
+    s8: {
+      base: [
+        {
+          id: "cyb_ue10",
+          code: "UE 10",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "vuln_log", name: "Analyse des vulnérabilités logicielles", hours: 28, weight: 1, evals: { ef: 50, cc1: 50 } }]
+        },
+        {
+          id: "cyb_ue11",
+          code: "UE 11",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "qualite_log", name: "Approche qualité en développement logiciel", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "cyb_ue12",
+          code: "UE 12",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "forensics", name: "Computer Forensics", hours: 28, weight: 1, evals: { ef: 30, proj: 70 } }]
+        },
+        {
+          id: "cyb_ue13",
+          code: "UE 13",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "pentest", name: "Test d'intrusion", hours: 28, weight: 1, evals: { ef: 60, tp1: 40 } }]
+        }
+      ],
+      expertChoices: [
+        {
+          id: "cyb_ue14_blockchain",
+          code: "UE 14",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "blockchain", name: "Blockchain et applications", hours: 28, weight: 1, evals: { ef: 20, cc1: 60, proj: 20 } }]
+        },
+        {
+          id: "cyb_ue14_intro_ia",
+          code: "UE 14",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "intro_ia", name: "Introduction à l'Intelligence Artificielle", hours: 28, weight: 1, evals: { ef: 100 } }]
+        }
+      ],
+      manager: MANAGER_UE14
+    }
+  },
+
+  dev_logiciel: {
+    id: "dev_logiciel",
+    name: "Développement logiciel",
+    hasProfileChoice: true,
+    isSecondaryEligible: true,
+    s7: {
+      base: [
+        {
+          id: "dev_ue1",
+          code: "UE 1",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "bdd_rel", name: "Conception et implémentation des bases de données relationnelles", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "dev_ue2",
+          code: "UE 2",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "python_scripting", name: "Python scripting", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "dev_ue3",
+          code: "UE 3",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "tech_web", name: "Technologies Web", hours: 28, weight: 1, evals: { proj: 100 } }]
+        },
+        {
+          id: "dev_ue4",
+          code: "UE 4",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "java_app", name: "Développement d'applications avec Java", hours: 28, weight: 1, evals: { ef: 50, proj: 50 } }]
+        }
+      ],
+      expert: {
+        id: "dev_ue5_exp",
+        code: "UE 5",
+        name: "Module de profil Expert",
+        ects: 3,
+        hours: 28,
+        modules: [{ id: "android", name: "Développement mobile avec Android", hours: 28, weight: 1, evals: { ef: 25, tp1: 25, proj: 50 } }]
+      },
+      manager: MANAGER_UE5
+    },
+    s8: {
+      base: [
+        {
+          id: "dev_ue10",
+          code: "UE 10",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "infra_deploiement", name: "Infrastructures de déploiement d'applications", hours: 28, weight: 1, evals: { ei: 30, proj: 70 } }]
+        },
+        {
+          id: "dev_ue11",
+          code: "UE 11",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "qualite_log", name: "Approche qualité en développement logiciel", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "dev_ue12",
+          code: "UE 12",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "linux_scripts", name: "Programmation de scripts sous Linux", hours: 28, weight: 1, evals: { ef: 50, proj: 50 } }]
+        },
+        {
+          id: "dev_ue13",
+          code: "UE 13",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "java_services", name: "Développement de services avec Java", hours: 28, weight: 1, evals: { ef: 30, proj: 70 } }]
+        }
+      ],
+      expertChoices: [
+        {
+          id: "dev_ue14_blockchain",
+          code: "UE 14",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "blockchain", name: "Blockchain et applications", hours: 28, weight: 1, evals: { ef: 20, cc1: 60, proj: 20 } }]
+        },
+        {
+          id: "dev_ue14_intro_ia",
+          code: "UE 14",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "intro_ia", name: "Introduction à l'Intelligence Artificielle", hours: 28, weight: 1, evals: { ef: 100 } }]
+        }
+      ],
+      manager: MANAGER_UE14
+    }
   },
 
   elec_embarquee: {
     id: "elec_embarquee",
-    name: "Électronique et systèmes embarqués",
-    s7: [
-      { id: "ee_s7_ue1", code: "UE 1", name: "Microelectronics I - Basics", ects: 3, hours: 28, modules: [{ id: "ee_micro1", name: "Microelectronics I - Basics", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "ee_s7_ue2", code: "UE 2", name: "Microcontrollers", ects: 3, hours: 28, modules: [{ id: "ee_mcu", name: "Microcontrollers", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "ee_s7_ue3", code: "UE 3", name: "Electronics industry, R&D, processes and methods", ects: 3, hours: 18, modules: [{ id: "ee_industry", name: "Electronics industry, R&D, processes and methods", hours: 18, weight: 1, evals: { note: 100 } }] },
-      { id: "ee_s7_ue4", code: "UE 4", name: "Semiconductor Physics", ects: 3, hours: 28, modules: [{ id: "ee_semi", name: "Semiconductor Physics", hours: 28, weight: 1, evals: { note: 100 } }] }
-    ],
-    s8: [
-      { id: "ee_s8_ue1", code: "UE 1", name: "Micro-Nanofabrication", ects: 3, hours: 28, modules: [{ id: "ee_nanofab", name: "Micro-Nanofabrication", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "ee_s8_ue2", code: "UE 2", name: "Microelectronics II - Design", ects: 3, hours: 28, modules: [{ id: "ee_micro2", name: "Microelectronics II - Design", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "ee_s8_ue3", code: "UE 3", name: "Circuits Numériques Programmables : FPGA/VHDL", ects: 3, hours: 28, modules: [{ id: "ee_fpga", name: "Circuits Numériques Programmables : FPGA/VHDL", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "ee_s8_ue4", code: "UE 4", name: "Signaux et Instrumentation", ects: 3, hours: 28, modules: [{ id: "ee_signaux", name: "Signaux et Instrumentation", hours: 28, weight: 1, evals: { note: 100 } }] }
-    ]
+    name: "Électronique embarquée",
+    hasProfileChoice: true,
+    isSecondaryEligible: true,
+    s7: {
+      base: [
+        {
+          id: "ee_ue1",
+          code: "UE 1",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "circuits_num", name: "Circuits micro-électroniques numériques", hours: 28, weight: 1, evals: { cc1: 50, tp1: 50 } }]
+        },
+        {
+          id: "ee_ue2",
+          code: "UE 2",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "cond_signal", name: "Conditionnement et traitement du signal", hours: 28, weight: 1, evals: { ei: 25, ef: 75 } }]
+        },
+        {
+          id: "ee_ue3",
+          code: "UE 3",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "fpga_vhdl", name: "Circuits Numériques Programmables : FPGA/VHDL", hours: 28, weight: 1, evals: { ef: 50, cc1: 25, cc2: 25 } }]
+        },
+        {
+          id: "ee_ue4",
+          code: "UE 4",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "arm_32", name: "Microcontrôleurs 32 bits ARM par la pratique", hours: 28, weight: 1, evals: { ef: 70, tp1: 30 } }]
+        }
+      ],
+      expertChoices: [
+        {
+          id: "ee_ue5_python",
+          code: "UE 5",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "python_scripting", name: "Python scripting", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "ee_ue5_labview",
+          code: "UE 5",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "labview", name: "Interfaçage matériel/logiciel avec LabVIEW", hours: 28, weight: 1, evals: { proj: 100 } }]
+        }
+      ],
+      manager: MANAGER_UE5
+    },
+    s8: {
+      base: [
+        {
+          id: "ee_ue10",
+          code: "UE 10",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "rf", name: "Circuits RadioFréquences", hours: 28, weight: 1, evals: { ef: 50, cc1: 20, proj: 30 } }]
+        },
+        {
+          id: "ee_ue11",
+          code: "UE 11",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "microelec", name: "Microelectronics", hours: 28, weight: 1, evals: { ef: 50, tp1: 50 } }]
+        },
+        {
+          id: "ee_ue12",
+          code: "UE 12",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "elec_puissance", name: "Électronique de puissance", hours: 28, weight: 1, evals: { cc1: 25, cc2: 25, proj: 50 } }]
+        },
+        {
+          id: "ee_ue13",
+          code: "UE 13",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "comm_sans_fil", name: "Communication sans fil et applications", hours: 28, weight: 1, evals: { ef: 100 } }]
+        }
+      ],
+      expert: {
+        id: "ee_ue14_exp",
+        code: "UE 14",
+        name: "Module de profil Expert",
+        ects: 3,
+        hours: 28,
+        modules: [{ id: "linux_scripts", name: "Programmation de scripts sous Linux", hours: 28, weight: 1, evals: { ef: 50, proj: 50 } }]
+      },
+      manager: MANAGER_UE14
+    }
   },
 
-  si: {
-    id: "si",
-    name: "Systèmes d'information",
-    s7: [
-      { id: "si_s7_ue1", code: "UE 1", name: "Web Technologies", ects: 3, hours: 28, modules: [{ id: "si_web", name: "Web Technologies", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "si_s7_ue2", code: "UE 2", name: "Application Development in Java", ects: 3, hours: 28, modules: [{ id: "si_java", name: "Application Development in Java", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "si_s7_ue3", code: "UE 3", name: "Introduction to Cybersecurity", ects: 3, hours: 28, modules: [{ id: "si_cyber", name: "Introduction to Cybersecurity", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "si_s7_ue4", code: "UE 4", name: "Software Quality", ects: 3, hours: 28, modules: [{ id: "si_quality", name: "Software Quality", hours: 28, weight: 1, evals: { note: 100 } }] }
-    ],
-    s8: [
-      { id: "si_s8_ue1", code: "UE 1", name: "Networks", ects: 3, hours: 28, modules: [{ id: "si_networks", name: "Networks", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "si_s8_ue2", code: "UE 2", name: "Operating Systems", ects: 3, hours: 28, modules: [{ id: "si_os", name: "Operating Systems", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "si_s8_ue3", code: "UE 3", name: "Application Delivery Infrastructures", ects: 3, hours: 28, modules: [{ id: "si_adi", name: "Application Delivery Infrastructures", hours: 28, weight: 1, evals: { note: 100 } }] },
-      { id: "si_s8_ue4", code: "UE 4", name: "Introduction to Artificial Intelligence", ects: 3, hours: 28, modules: [{ id: "si_intro_ai", name: "Introduction to Artificial Intelligence", hours: 28, weight: 1, evals: { note: 100 } }] }
-    ]
+  ia: {
+    id: "ia",
+    name: "Intelligence artificielle",
+    hasProfileChoice: true,
+    isSecondaryEligible: true,
+    s7: {
+      base: [
+        {
+          id: "ia_ue1",
+          code: "UE 1",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "analyse_r", name: "Analyse des données avec R", hours: 28, weight: 1, evals: { ef: 50, cc1: 50 } }]
+        },
+        {
+          id: "ia_ue2",
+          code: "UE 2",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "bdd_rel", name: "Conception et implémentation des bases de données relationnelles", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "ia_ue3",
+          code: "UE 3",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "ia_base", name: "Intelligence artificielle", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "ia_ue4",
+          code: "UE 4",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "prog_3d", name: "Programmation 3D", hours: 28, weight: 1, evals: { proj: 100 } }]
+        }
+      ],
+      expertChoices: [
+        {
+          id: "ia_ue5_ro",
+          code: "UE 5",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "rech_op", name: "Recherche opérationnelle", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "ia_ue5_python",
+          code: "UE 5",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "python_scripting", name: "Python scripting", hours: 28, weight: 1, evals: { ef: 100 } }]
+        }
+      ],
+      manager: MANAGER_UE5
+    },
+    s8: {
+      base: [
+        {
+          id: "ia_ue10",
+          code: "UE 10",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "ml_avance", name: "Apprentissage automatique avancé", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "ia_ue11",
+          code: "UE 11",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "tech_web", name: "Technologies Web", hours: 28, weight: 1, evals: { proj: 100 } }]
+        },
+        {
+          id: "ia_ue12",
+          code: "UE 12",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "rl_ia", name: "Apprentissage par renforcement et programmation IA", hours: 28, weight: 1, evals: { proj: 100 } }]
+        },
+        {
+          id: "ia_ue13",
+          code: "UE 13",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "taln", name: "Traitement Automatique du Langage Naturel", hours: 28, weight: 1, evals: { proj: 100 } }]
+        }
+      ],
+      expert: {
+        id: "ia_ue14_exp",
+        code: "UE 14",
+        name: "Module de profil Expert",
+        ects: 3,
+        hours: 28,
+        modules: [{ id: "realite_virtuelle", name: "Réalité virtuelle", hours: 28, weight: 1, evals: { proj: 100 } }]
+      },
+      manager: MANAGER_UE14
+    }
+  },
+
+  microelec: {
+    id: "microelec",
+    name: "Microélectronique et nanotechnologies",
+    hasProfileChoice: true,
+    isSecondaryEligible: true,
+    s7: {
+      base: [
+        {
+          id: "me_ue1",
+          code: "UE 1",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "circuits_num", name: "Circuits micro-électroniques numériques", hours: 28, weight: 1, evals: { cc1: 50, tp1: 50 } }]
+        },
+        {
+          id: "me_ue2",
+          code: "UE 2",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "labview", name: "Interfaçage matériel/logiciel avec LabVIEW", hours: 28, weight: 1, evals: { proj: 100 } }]
+        },
+        {
+          id: "me_ue3",
+          code: "UE 3",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "miniaturisation_bio", name: "Miniaturisation des techniques biologiques", hours: 28, weight: 1, evals: { ef: 50, cc1: 25, tp1: 25 } }]
+        },
+        {
+          id: "me_ue4",
+          code: "UE 4",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "physique_semi", name: "Physique des Semiconducteurs et Composants", hours: 28, weight: 1, evals: { ef: 100 } }]
+        }
+      ],
+      expertChoices: [
+        {
+          id: "me_ue5_arm",
+          code: "UE 5",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "arm_32", name: "Microcontrôleurs 32 bits ARM par la pratique", hours: 28, weight: 1, evals: { ef: 70, tp1: 30 } }]
+        },
+        {
+          id: "me_ue5_quantique",
+          code: "UE 5",
+          name: "Module de profil Expert (Au choix)",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "comm_quantique", name: "Communication quantique", hours: 28, weight: 1, evals: { ef: 100 } }]
+        }
+      ],
+      manager: MANAGER_UE5
+    },
+    s8: {
+      base: [
+        {
+          id: "me_ue10",
+          code: "UE 10",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "biomems", name: "Principe des BioMEMS", hours: 28, weight: 1, evals: { ef: 40, cc1: 60 } }]
+        },
+        {
+          id: "me_ue11",
+          code: "UE 11",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "ondes_composants", name: "Manipulation des Ondes et Composants Électroniques", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "me_ue12",
+          code: "UE 12",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "rf", name: "Circuits RadioFréquences", hours: 28, weight: 1, evals: { ef: 50, cc1: 20, proj: 30 } }]
+        },
+        {
+          id: "me_ue13",
+          code: "UE 13",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "microelec", name: "Microelectronics", hours: 28, weight: 1, evals: { ef: 50, tp1: 50 } }]
+        }
+      ],
+      expert: {
+        id: "me_ue14_exp",
+        code: "UE 14",
+        name: "Module de profil Expert",
+        ects: 3,
+        hours: 28,
+        modules: [{ id: "comm_sans_fil", name: "Communication sans fil et applications", hours: 28, weight: 1, evals: { ef: 100 } }]
+      },
+      manager: MANAGER_UE14
+    }
+  },
+
+  ing_affaires: {
+    id: "ing_affaires",
+    name: "Ingénieur d'affaires",
+    hasProfileChoice: false,
+    requiresSecondaryDomain: true,
+    isSecondaryEligible: false,
+    s7: {
+      profileFixed: IA_AFFAIRES_UE5
+    },
+    s8: {
+      profileFixed: IA_AFFAIRES_UE14
+    }
+  },
+
+  info_finance: {
+    id: "info_finance",
+    name: "Informatique et finance",
+    hasProfileChoice: false,
+    isSecondaryEligible: false,
+    s7: {
+      base: [
+        {
+          id: "if_ue1",
+          code: "UE 1",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "bdd_rel", name: "Conception et implémentation des bases de données relationnelles", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "if_ue2",
+          code: "UE 2",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "python_scripting", name: "Python scripting", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "if_ue3",
+          code: "UE 3",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "tech_web", name: "Technologies Web", hours: 28, weight: 1, evals: { proj: 100 } }]
+        },
+        {
+          id: "if_ue4",
+          code: "UE 4",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "java_app", name: "Développement d'applications avec Java", hours: 28, weight: 1, evals: { ef: 50, proj: 50 } }]
+        },
+        IA_AFFAIRES_UE5
+      ]
+    },
+    s8: {
+      base: [
+        {
+          id: "if_ue10",
+          code: "UE 10",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "infra_deploiement", name: "Infrastructures de déploiement d'applications", hours: 28, weight: 1, evals: { ei: 30, proj: 70 } }]
+        },
+        {
+          id: "if_ue11",
+          code: "UE 11",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "qualite_log", name: "Approche qualité en développement logiciel", hours: 28, weight: 1, evals: { ef: 100 } }]
+        },
+        {
+          id: "if_ue12",
+          code: "UE 12",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "linux_scripts", name: "Programmation de scripts sous Linux", hours: 28, weight: 1, evals: { ef: 50, proj: 50 } }]
+        },
+        {
+          id: "if_ue13",
+          code: "UE 13",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 28,
+          modules: [{ id: "java_services", name: "Développement de services avec Java", hours: 28, weight: 1, evals: { ef: 30, proj: 70 } }]
+        },
+        {
+          id: "if_ue14",
+          code: "UE 14",
+          name: "Module de base domaine",
+          ects: 3,
+          hours: 45,
+          modules: [{ id: "cas_finance", name: "Cas de finance", hours: 45, weight: 1, evals: { rap: 40, sout: 60 } }]
+        }
+      ]
+    }
   }
 };

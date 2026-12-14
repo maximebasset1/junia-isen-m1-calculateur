@@ -1,16 +1,17 @@
 // Utilise les constantes globales définies dans data.js (compatible file:// et hébergement statique)
 
-const STORAGE_KEY = "junia_isen_m1_2026_2027_v1";
+const STORAGE_KEY = "junia_isen_m1_2025_2026_v1";
 
 const DEFAULT_STATE = {
-  domainId: "data_ia",
-  ouvS7Id: "ouv_s7_blockchain",
-  ouvS8Id: "ouv_s8_3d",
+  domainId: "big_data",
+  secondaryDomainId: "big_data",
+  profile: "expert",
+  includeOption: false,
   activeTab: "s7",
-  grades: {},              // e.g. { "da_intro_ai.note": 14.5 }
-  customEvalCoeffs: {},    // e.g. { "da_intro_ai.cc1": 40 }
-  customModuleWeights: {}, // e.g. { "compta_s7": 35 } (in %)
-  customModuleEvals: {},   // e.g. { "da_intro_ai": { cc1: 50, ef: 50 } }
+  expertChoices: {}, // e.g. { "big_data.s8": 0 }
+  grades: {},        // e.g. { "analyse_r.ef": 14.5 }
+  customEvalCoeffs: {},    // e.g. { "analyse_r.ef": 60 }
+  customModuleWeights: {}, // e.g. { "compta": 40 } (in %)
   stageValidated: false
 };
 
@@ -51,8 +52,12 @@ function saveState() {
 
 // DOM Elements
 const selectDomain = document.getElementById("select-domain");
-const selectOuvS7 = document.getElementById("select-ouv-s7");
-const selectOuvS8 = document.getElementById("select-ouv-s8");
+const secondaryGroup = document.getElementById("secondary-domain-group");
+const selectSecondary = document.getElementById("select-secondary-domain");
+const profileGroup = document.getElementById("profile-group");
+const profileFixedGroup = document.getElementById("profile-fixed-group");
+const selectProfile = document.getElementById("select-profile");
+const checkOption = document.getElementById("check-option");
 const tabContent = document.getElementById("tab-content");
 
 const s7AvgEl = document.getElementById("s7-avg");
@@ -65,81 +70,89 @@ const yearAvgEl = document.getElementById("year-avg");
 const yearEctsEl = document.getElementById("year-ects");
 const yearStatusEl = document.getElementById("year-status");
 
+function getDisplayUEName(ue) {
+  if (ue.modules.length === 1 && ue.name.startsWith("Module de ")) {
+    return ue.modules[0].name;
+  }
+  return ue.name;
+}
+
+function getDisplayUETypeTag(ue) {
+  if (ue.modules.length === 1 && ue.name.startsWith("Module de ")) {
+    if (ue.name.includes("Expert")) return "Profil Expert · ";
+    if (ue.name.includes("Manager")) return "Profil Manager · ";
+    if (ue.name.includes("Ingénieur d'affaires")) return "Ing. d'affaires · ";
+    return "Base domaine · ";
+  }
+  return "";
+}
+
 function initSelectors() {
   selectDomain.innerHTML = "";
+  selectSecondary.innerHTML = "";
+
   Object.values(DOMAINS).forEach((dom) => {
     const opt = document.createElement("option");
     opt.value = dom.id;
     opt.textContent = dom.name;
     selectDomain.appendChild(opt);
+
+    if (dom.isSecondaryEligible) {
+      const optSec = document.createElement("option");
+      optSec.value = dom.id;
+      optSec.textContent = dom.name;
+      selectSecondary.appendChild(optSec);
+    }
   });
-  if (!DOMAINS[state.domainId]) state.domainId = "data_ia";
+
   selectDomain.value = state.domainId;
+  selectSecondary.value = state.secondaryDomainId;
+  selectProfile.value = state.profile;
+  checkOption.checked = state.includeOption;
 
-  selectOuvS7.innerHTML = "";
-  OUVERTURE_S7_CHOICES.forEach((ch) => {
-    const opt = document.createElement("option");
-    opt.value = ch.id;
-    opt.textContent = `${ch.name} (${ch.hours}h)`;
-    selectOuvS7.appendChild(opt);
-  });
-  if (!OUVERTURE_S7_CHOICES.some((c) => c.id === state.ouvS7Id)) {
-    state.ouvS7Id = OUVERTURE_S7_CHOICES[0].id;
-  }
-  selectOuvS7.value = state.ouvS7Id;
-
-  populateOuvS8();
+  syncConfigVisibility();
 }
 
-function populateOuvS8() {
-  const eligible = OUVERTURE_S8_CHOICES.filter((c) => c.excludeDomain !== state.domainId);
-  selectOuvS8.innerHTML = "";
-  eligible.forEach((ch) => {
-    const opt = document.createElement("option");
-    opt.value = ch.id;
-    opt.textContent = `${ch.name} (${ch.hours}h)`;
-    selectOuvS8.appendChild(opt);
-  });
-  if (!eligible.some((c) => c.id === state.ouvS8Id)) {
-    state.ouvS8Id = eligible[0].id;
-    saveState();
-  }
-  selectOuvS8.value = state.ouvS8Id;
+function syncConfigVisibility() {
+  const dom = DOMAINS[state.domainId];
+  secondaryGroup.hidden = !dom.requiresSecondaryDomain;
+  profileGroup.hidden = !dom.hasProfileChoice;
+  profileFixedGroup.hidden = dom.hasProfileChoice;
 }
 
 function getSemesterUEs(semester) {
   const dom = DOMAINS[state.domainId];
-  if (semester === "s7") {
-    const ouv = OUVERTURE_S7_CHOICES.find((c) => c.id === state.ouvS7Id) || OUVERTURE_S7_CHOICES[0];
-    const ue5 = {
-      id: "ue5_s7",
-      code: "UE 5",
-      name: ouv.name,
-      typeTag: "Ouverture S7 · ",
-      ects: 3,
-      hours: ouv.hours,
-      modules: [{ id: ouv.id, name: ouv.name, hours: ouv.hours, weight: 1, evals: { note: 100 } }]
-    };
-    return [...dom.s7, ue5, ...COMMON_S7];
-  } else {
-    const eligible = OUVERTURE_S8_CHOICES.filter((c) => c.excludeDomain !== state.domainId);
-    const ouv = eligible.find((c) => c.id === state.ouvS8Id) || eligible[0];
-    const ue5 = {
-      id: "ue5_s8",
-      code: "UE 5",
-      name: ouv.name,
-      typeTag: "Ouverture S8 · ",
-      ects: 3,
-      hours: ouv.hours,
-      modules: [{ id: ouv.id, name: ouv.name, hours: ouv.hours, weight: 1, evals: { note: 100 } }]
-    };
-    return [...dom.s8, ue5, ...COMMON_S8];
-  }
-}
+  const common = semester === "s7" ? COMMON_S7 : COMMON_S8;
+  const ues = [];
 
-function getModuleEvals(mod) {
-  if (mod.isPassFail) return {};
-  return state.customModuleEvals?.[mod.id] || mod.evals;
+  if (dom.requiresSecondaryDomain) {
+    const secDom = DOMAINS[state.secondaryDomainId];
+    ues.push(...secDom[semester].base);
+    ues.push(dom[semester].profileFixed);
+  } else {
+    const semData = dom[semester];
+    ues.push(...semData.base);
+
+    if (dom.hasProfileChoice) {
+      if (state.profile === "manager") {
+        ues.push(semData.manager);
+      } else if (semData.expertChoices) {
+        const key = `${dom.id}.${semester}`;
+        const idx = state.expertChoices[key] ?? 0;
+        ues.push({
+          ...semData.expertChoices[idx],
+          _choiceList: semData.expertChoices,
+          _choiceKey: key,
+          _choiceIndex: idx
+        });
+      } else if (semData.expert) {
+        ues.push(semData.expert);
+      }
+    }
+  }
+
+  ues.push(...common);
+  return ues;
 }
 
 function getEvalPct(mod, evalKey, defaultPct) {
@@ -158,8 +171,7 @@ function getModuleWeight(mod) {
 
 function computeModuleStats(mod) {
   if (mod.isPassFail) return { avg: null, isComplete: false, filledPct: 0, totalPct: 0 };
-  const evals = getModuleEvals(mod);
-  const entries = Object.entries(evals);
+  const entries = Object.entries(mod.evals);
   if (entries.length === 0) return { avg: null, isComplete: false, filledPct: 0, totalPct: 0 };
 
   let weightedSum = 0;
@@ -199,14 +211,15 @@ function computeUEStats(ue) {
     };
   }
 
+  const activeModules = ue.modules.filter((m) => !m.isOptional || state.includeOption);
   let filledWeightedSum = 0;
   let filledWeight = 0;
   let totalWeight = 0;
 
-  for (const mod of ue.modules) {
+  for (const mod of activeModules) {
     const modWeight = getModuleWeight(mod);
     totalWeight += modWeight;
-    const entries = Object.entries(getModuleEvals(mod));
+    const entries = Object.entries(mod.evals);
     const modTotalPct = entries.reduce((acc, [k, p]) => acc + getEvalPct(mod, k, p), 0);
     if (modTotalPct === 0 || modWeight === 0) continue;
 
@@ -277,6 +290,7 @@ function computeSemesterStats(semester) {
   let gradedEcts = 0;
   let gradedWeightedSum = 0;
   let rattrapages = [];
+  let pendingCount = 0;
   let incompleteCount = 0;
 
   for (const ue of ues) {
@@ -285,7 +299,10 @@ function computeSemesterStats(semester) {
     ectsEarned += res.ectsEarned;
 
     if (res.isPassFail) {
-      if (!res.validated) incompleteCount++;
+      if (!res.validated) {
+        pendingCount++;
+        incompleteCount++;
+      }
       continue;
     }
 
@@ -293,10 +310,13 @@ function computeSemesterStats(semester) {
       gradedWeightedSum += res.avg * ue.ects;
       gradedEcts += ue.ects;
       if (res.status === "fail") {
-        rattrapages.push({ ue, avg: res.avg });
+        rattrapages.push({ ue, avg: res.avg, minRequired: res.minRequired, isComplete: res.isComplete });
       }
-      if (!res.isComplete) incompleteCount++;
+      if (!res.isComplete) {
+        incompleteCount++;
+      }
     } else {
+      pendingCount++;
       incompleteCount++;
     }
   }
@@ -309,6 +329,7 @@ function computeSemesterStats(semester) {
     gradedWeightedSum,
     avg: gradedEcts > 0 ? gradedWeightedSum / gradedEcts : null,
     rattrapages,
+    pendingCount,
     incompleteCount,
     isComplete: incompleteCount === 0
   };
@@ -324,14 +345,17 @@ function updateSummaryDashboard() {
   const s7 = computeSemesterStats("s7");
   const s8 = computeSemesterStats("s8");
 
+  // S7
   s7AvgEl.textContent = formatNote(s7.avg);
   s7EctsEl.textContent = `${s7.ectsEarned} / ${s7.totalEcts} ECTS`;
   applyStatusDisplay(s7StatusEl, s7);
 
+  // S8
   s8AvgEl.textContent = formatNote(s8.avg);
   s8EctsEl.textContent = `${s8.ectsEarned} / ${s8.totalEcts} ECTS`;
   applyStatusDisplay(s8StatusEl, s8);
 
+  // Year
   const totalGradedEcts = s7.gradedEcts + s8.gradedEcts;
   const yearAvg =
     totalGradedEcts > 0
@@ -469,16 +493,18 @@ function renderSemester(semester) {
     if (stats.status === "pass") ueCard.classList.add("ue-pass");
     if (stats.status === "fail") ueCard.classList.add("ue-fail");
 
+    // Header
     const header = document.createElement("div");
     header.className = "ue-header";
 
     const titleBlock = document.createElement("div");
     titleBlock.className = "ue-title-block";
-    const typeTag = ue.typeTag || (ue.id.includes("_ue1") || ue.id.includes("_ue2") || ue.id.includes("_ue3") || ue.id.includes("_ue4") ? "Base domaine · " : "");
+    const displayName = getDisplayUEName(ue);
+    const typeTag = getDisplayUETypeTag(ue);
     titleBlock.innerHTML = `
       <span class="ue-code">${ue.code}</span>
-      <span class="ue-name">${ue.name}</span>
-      <span class="ue-meta">${typeTag}${ue.ects} ECTS${ue.hours ? ` · ${ue.hours}h` : ""}</span>
+      <span class="ue-name">${displayName}</span>
+      <span class="ue-meta">${typeTag}${ue.ects} ECTS · ${ue.hours}h</span>
     `;
 
     const resultBlock = document.createElement("div");
@@ -489,11 +515,37 @@ function renderSemester(semester) {
     header.appendChild(resultBlock);
     ueCard.appendChild(header);
 
+    // Min required banner (created dynamically, updated in-place)
     const minBanner = document.createElement("div");
     minBanner.className = "ue-min-banner";
     updateMinBanner(minBanner, stats);
     ueCard.appendChild(minBanner);
 
+    // Optional choice selector for Expert "Au choix"
+    if (ue._choiceList) {
+      const choiceBar = document.createElement("div");
+      choiceBar.className = "ue-choice-bar";
+      const label = document.createElement("strong");
+      label.textContent = "Module au choix (Profil Expert) :";
+      const sel = document.createElement("select");
+      ue._choiceList.forEach((choiceUe, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = choiceUe.modules[0].name;
+        if (idx === ue._choiceIndex) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", (e) => {
+        state.expertChoices[ue._choiceKey] = Number(e.target.value);
+        saveState();
+        renderActiveTab();
+      });
+      choiceBar.appendChild(label);
+      choiceBar.appendChild(sel);
+      ueCard.appendChild(choiceBar);
+    }
+
+    // Body: Stage pass/fail OR Modules list
     if (ue.isPassFail) {
       const stageRow = document.createElement("div");
       stageRow.className = "stage-row";
@@ -518,7 +570,8 @@ function renderSemester(semester) {
       const modList = document.createElement("div");
       modList.className = "modules-list";
 
-      ue.modules.forEach((mod) => {
+      const visibleModules = ue.modules.filter((m) => !m.isOptional || state.includeOption);
+      visibleModules.forEach((mod) => {
         const modRow = document.createElement("div");
         modRow.className = "module-row";
 
@@ -537,9 +590,9 @@ function renderSemester(semester) {
 
         const renderModSub = () => {
           modSubDiv.innerHTML = "";
-          if (ue.modules.length > 1) {
+          if (ue.modules.length > 1 || mod.isOptional) {
             const prefix = document.createElement("span");
-            prefix.textContent = "Poids dans l'UE : ";
+            prefix.textContent = mod.isOptional ? "Bonus/Option · Poids " : "Poids dans l'UE : ";
             modSubDiv.appendChild(prefix);
 
             const origPct = Math.round(mod.weight * 100);
@@ -583,127 +636,88 @@ function renderSemester(semester) {
         const evalsGrid = document.createElement("div");
         evalsGrid.className = "evals-grid";
 
-        const renderEvals = () => {
-          evalsGrid.innerHTML = "";
-          const evals = getModuleEvals(mod);
-          const isSplit = Boolean(state.customModuleEvals?.[mod.id]);
+        Object.entries(mod.evals).forEach(([evalKey, defaultPct]) => {
+          const item = document.createElement("div");
+          item.className = "eval-item";
+          const inputId = `inp_${ue.id}_${mod.id}_${evalKey}`;
+          const storedVal = state.grades[`${mod.id}.${evalKey}`] ?? "";
 
-          Object.entries(evals).forEach(([evalKey, defaultPct]) => {
-            const item = document.createElement("div");
-            item.className = "eval-item";
-            const inputId = `inp_${ue.id}_${mod.id}_${evalKey}`;
-            const storedVal = state.grades[`${mod.id}.${evalKey}`] ?? "";
+          const lbl = document.createElement("label");
+          lbl.setAttribute("for", inputId);
 
-            const lbl = document.createElement("label");
-            lbl.setAttribute("for", inputId);
+          const renderEvalLabel = () => {
+            lbl.innerHTML = "";
+            const nameSpan = document.createElement("span");
+            nameSpan.textContent = `${EVALUATION_LABELS[evalKey] || evalKey} `;
+            lbl.appendChild(nameSpan);
 
-            const renderEvalLabel = () => {
-              lbl.innerHTML = "";
-              const nameSpan = document.createElement("span");
-              nameSpan.textContent = `${EVALUATION_LABELS[evalKey] || evalKey} `;
-              lbl.appendChild(nameSpan);
+            const curPct = getEvalPct(mod, evalKey, defaultPct);
+            lbl.appendChild(
+              createEditableCoef({
+                currentVal: curPct,
+                originalVal: defaultPct,
+                onChange: (newVal) => {
+                  if (!state.customEvalCoeffs) state.customEvalCoeffs = {};
+                  const key = `${mod.id}.${evalKey}`;
+                  if (newVal === defaultPct) delete state.customEvalCoeffs[key];
+                  else state.customEvalCoeffs[key] = newVal;
+                  saveState();
+                  renderEvalLabel();
+                  modAvgEl.textContent = formatModuleAvgText(computeModuleStats(mod));
+                  refreshUECardHeader(ueCard, ue);
+                  updateSummaryDashboard();
+                },
+                onReset: () => {
+                  const key = `${mod.id}.${evalKey}`;
+                  if (state.customEvalCoeffs) delete state.customEvalCoeffs[key];
+                  saveState();
+                  renderEvalLabel();
+                  modAvgEl.textContent = formatModuleAvgText(computeModuleStats(mod));
+                  refreshUECardHeader(ueCard, ue);
+                  updateSummaryDashboard();
+                }
+              })
+            );
+          };
+          renderEvalLabel();
 
-              const curPct = getEvalPct(mod, evalKey, defaultPct);
-              lbl.appendChild(
-                createEditableCoef({
-                  currentVal: curPct,
-                  originalVal: defaultPct,
-                  onChange: (newVal) => {
-                    if (!state.customEvalCoeffs) state.customEvalCoeffs = {};
-                    const key = `${mod.id}.${evalKey}`;
-                    if (newVal === defaultPct) delete state.customEvalCoeffs[key];
-                    else state.customEvalCoeffs[key] = newVal;
-                    saveState();
-                    renderEvalLabel();
-                    modAvgEl.textContent = formatModuleAvgText(computeModuleStats(mod));
-                    refreshUECardHeader(ueCard, ue);
-                    updateSummaryDashboard();
-                  },
-                  onReset: () => {
-                    const key = `${mod.id}.${evalKey}`;
-                    if (state.customEvalCoeffs) delete state.customEvalCoeffs[key];
-                    saveState();
-                    renderEvalLabel();
-                    modAvgEl.textContent = formatModuleAvgText(computeModuleStats(mod));
-                    refreshUECardHeader(ueCard, ue);
-                    updateSummaryDashboard();
-                  }
-                })
-              );
-            };
-            renderEvalLabel();
+          const wrap = document.createElement("div");
+          wrap.className = "eval-input-wrap";
 
-            const wrap = document.createElement("div");
-            wrap.className = "eval-input-wrap";
+          const inp = document.createElement("input");
+          inp.id = inputId;
+          inp.type = "number";
+          inp.min = "0";
+          inp.max = "20";
+          inp.step = "0.25";
+          inp.placeholder = "0–20";
+          inp.value = storedVal;
 
-            const inp = document.createElement("input");
-            inp.id = inputId;
-            inp.type = "number";
-            inp.min = "0";
-            inp.max = "20";
-            inp.step = "0.25";
-            inp.placeholder = "0–20";
-            inp.value = storedVal;
-
-            inp.addEventListener("input", (e) => {
-              const raw = e.target.value;
-              if (raw === "") {
-                delete state.grades[`${mod.id}.${evalKey}`];
-              } else {
-                let num = Number(raw);
-                if (num < 0) num = 0;
-                if (num > 20) num = 20;
-                state.grades[`${mod.id}.${evalKey}`] = num;
-              }
-              saveState();
-              modAvgEl.textContent = formatModuleAvgText(computeModuleStats(mod));
-              refreshUECardHeader(ueCard, ue);
-              updateSummaryDashboard();
-            });
-
-            const suffix = document.createElement("span");
-            suffix.textContent = "/20";
-
-            wrap.appendChild(inp);
-            wrap.appendChild(suffix);
-            item.appendChild(lbl);
-            item.appendChild(wrap);
-            evalsGrid.appendChild(item);
+          inp.addEventListener("input", (e) => {
+            const raw = e.target.value;
+            if (raw === "") {
+              delete state.grades[`${mod.id}.${evalKey}`];
+            } else {
+              let num = Number(raw);
+              if (num < 0) num = 0;
+              if (num > 20) num = 20;
+              state.grades[`${mod.id}.${evalKey}`] = num;
+            }
+            saveState();
+            modAvgEl.textContent = formatModuleAvgText(computeModuleStats(mod));
+            refreshUECardHeader(ueCard, ue);
+            updateSummaryDashboard();
           });
 
-          const actions = document.createElement("div");
-          actions.className = "eval-actions";
-          const splitBtn = document.createElement("button");
-          splitBtn.type = "button";
-          splitBtn.className = "btn-split";
-          if (!isSplit) {
-            splitBtn.textContent = "+ Sous-notes";
-            splitBtn.title = "Découper ce module en CC1 + Épreuve Finale (modifiables)";
-            splitBtn.addEventListener("click", () => {
-              if (!state.customModuleEvals) state.customModuleEvals = {};
-              state.customModuleEvals[mod.id] = { cc1: 50, ef: 50 };
-              saveState();
-              renderEvals();
-              modAvgEl.textContent = formatModuleAvgText(computeModuleStats(mod));
-              refreshUECardHeader(ueCard, ue);
-              updateSummaryDashboard();
-            });
-          } else {
-            splitBtn.textContent = "↺ 1 note";
-            splitBtn.title = "Revenir à une note unique (100%)";
-            splitBtn.addEventListener("click", () => {
-              if (state.customModuleEvals) delete state.customModuleEvals[mod.id];
-              saveState();
-              renderEvals();
-              modAvgEl.textContent = formatModuleAvgText(computeModuleStats(mod));
-              refreshUECardHeader(ueCard, ue);
-              updateSummaryDashboard();
-            });
-          }
-          actions.appendChild(splitBtn);
-          evalsGrid.appendChild(actions);
-        };
-        renderEvals();
+          const suffix = document.createElement("span");
+          suffix.textContent = "/20";
+
+          wrap.appendChild(inp);
+          wrap.appendChild(suffix);
+          item.appendChild(lbl);
+          item.appendChild(wrap);
+          evalsGrid.appendChild(item);
+        });
 
         modRow.appendChild(modInfo);
         modRow.appendChild(evalsGrid);
@@ -817,7 +831,7 @@ function renderRecap() {
             <tr>
               <td><strong>${r.sem}</strong></td>
               <td>${r.ue.code}</td>
-              <td>${r.ue.name}</td>
+              <td>${getDisplayUEName(r.ue)}</td>
               <td>${r.ue.ects}</td>
               <td><span class="badge badge-warn">${formatNote(r.avg)}</span></td>
             </tr>`
@@ -857,7 +871,7 @@ function renderRecap() {
               return `
                 <tr>
                   <td><strong>${ue.code}</strong></td>
-                  <td>${ue.name}</td>
+                  <td>${getDisplayUEName(ue)}</td>
                   <td>${ue.ects}</td>
                   <td>${st.isPassFail ? "Sans grade" : formatNote(st.avg)}</td>
                   <td>${badge}</td>
@@ -877,19 +891,25 @@ function renderRecap() {
 // Event Listeners
 selectDomain.addEventListener("change", (e) => {
   state.domainId = e.target.value;
-  populateOuvS8();
+  saveState();
+  syncConfigVisibility();
+  renderActiveTab();
+});
+
+selectSecondary.addEventListener("change", (e) => {
+  state.secondaryDomainId = e.target.value;
   saveState();
   renderActiveTab();
 });
 
-selectOuvS7.addEventListener("change", (e) => {
-  state.ouvS7Id = e.target.value;
+selectProfile.addEventListener("change", (e) => {
+  state.profile = e.target.value;
   saveState();
   renderActiveTab();
 });
 
-selectOuvS8.addEventListener("change", (e) => {
-  state.ouvS8Id = e.target.value;
+checkOption.addEventListener("change", (e) => {
+  state.includeOption = e.target.checked;
   saveState();
   renderActiveTab();
 });
@@ -922,7 +942,7 @@ document.getElementById("btn-export").addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `notes-m1-junia-2026-2027-${state.domainId}.json`;
+  a.download = `notes-m1-junia-${state.domainId}.json`;
   a.click();
   URL.revokeObjectURL(url);
 });
