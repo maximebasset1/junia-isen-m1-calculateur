@@ -516,6 +516,30 @@ body {
   color: #fff;
 }
 
+.eval-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-split {
+  background: none;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-split:hover {
+  border-color: var(--junia-purple);
+  color: var(--junia-purple);
+  background: #f5f2fb;
+}
+
 .ue-choice-bar {
   padding: 10px 18px;
   background: #f5f2fb;
